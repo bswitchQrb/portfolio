@@ -206,6 +206,13 @@ const techGroups = [
     margin-top: 3.5rem;
   }
 
+  /* 数が奇数のとき、最後の 1 枚は 2 列ぶち抜きの中央に置いて、右側に空きを作らない */
+  .side-project:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 2rem) / 2);
+  }
+
   .side-project {
     display: flex;
     flex-direction: column;
@@ -239,6 +246,10 @@ const techGroups = [
   @media (max-width: 760px) {
     .side-projects {
       grid-template-columns: 1fr;
+    }
+
+    .side-project:last-child:nth-child(odd) {
+      width: 100%;
     }
 
     .window.side-project {

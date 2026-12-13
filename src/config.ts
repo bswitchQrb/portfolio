@@ -62,10 +62,4 @@ export const SIDE_PROJECTS = [
     // Discord での実際の画面（public/ からのパス）。招待リンクは公開しない方針
     screenshot: { src: "/images/projects/onpu-quiz-bot.png", alt: "Discord に投稿された五線譜の問題と、ド〜シの回答ボタン、回答結果" },
   },
-  {
-    name: "dev-alert-bot",
-    tagline: "個人開発の運用アラートを Discord に届ける bot",
-    tech: ["TypeScript", "Cloudflare Workers", "KV", "Cron Triggers"],
-    links: [{ label: "GitHub", href: "https://github.com/bswitchQrb/dev-alert-bot" }],
-  },
 ] as const;
