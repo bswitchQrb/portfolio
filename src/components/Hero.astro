@@ -42,8 +42,8 @@ const pixels = sprite.flatMap((row, y) =>
 
       <div class="window message">
         <p>
-          自社のプロジェクト管理SaaSを開発しています。<br />
-          フロントもバックエンドも、AWS まわりも触ります。
+          ようこそ！{SITE.name} の拠点です。<br />
+          作ったものや、書いたものを置いています。
         </p>
         <span class="message-next blink" aria-hidden="true">▼</span>
       </div>
@@ -105,7 +105,7 @@ const pixels = sprite.flatMap((row, y) =>
     line-height: 1.15;
     color: var(--text);
     letter-spacing: 0.04em;
-    text-shadow: 4px 4px 0 var(--shadow);
+    text-shadow: 4px 4px 0 var(--text-shadow);
     margin-bottom: 1rem;
     overflow-wrap: anywhere;
   }

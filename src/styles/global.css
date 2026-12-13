@@ -23,9 +23,36 @@
   --coral: #dd9070;
   --sky: #8fb3d4;
   --lilac: #b3a0d0;
+  --dot: rgba(233, 227, 208, 0.05);
+  /* 見出しの文字の影。ライトでは文字がにじんで見えるので付けない */
+  --text-shadow: var(--shadow);
+
+  color-scheme: dark;
 
   --font-pixel: 'DotGothic16', 'Hiragino Kaku Gothic ProN', monospace;
   --font-body: 'Inter', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
+}
+
+/* Palette: daytime RPG（ライトモード） */
+:root[data-theme='light'] {
+  --bg: #f4efe1;
+  --bg-deep: #e9e2cf;
+  --window: #fffbf0;
+  --window-hi: #f3ecda;
+  --line: #2e2a3a;
+  --line-dim: #a9a290;
+  --shadow: #cfc6ae;
+  --text: #2a2733;
+  --text-dim: #6b6658;
+  --gold: #a26f17;
+  --green: #4d7a38;
+  --coral: #b35838;
+  --sky: #356c9b;
+  --lilac: #6c559e;
+  --dot: rgba(46, 42, 58, 0.06);
+  --text-shadow: transparent;
+
+  color-scheme: light;
 }
 
 html {
@@ -36,7 +63,7 @@ body {
   font-family: var(--font-body);
   background-color: var(--bg);
   /* faint dither dots */
-  background-image: radial-gradient(rgba(233, 227, 208, 0.05) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 8px 8px;
   color: var(--text);
   line-height: 1.8;
@@ -90,7 +117,7 @@ a:hover {
 }
 
 .section {
-  padding: 5rem 0;
+  padding: 3rem 0;
 }
 
 section[id],

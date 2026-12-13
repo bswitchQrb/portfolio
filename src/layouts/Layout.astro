@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = `${SITE.name} のポートフォリオ。Java / Spring Boot と TypeScript / React で自社SaaSを開発する ${SITE.role}。`,
+  description = `${SITE.name} の自己紹介サイト。仕事のことと、個人開発で作ったアプリや bot を紹介しています。`,
   ogType = 'website',
 } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -23,6 +23,20 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1b1d29" />
+    {/* 描画の前にテーマを決める（保存した選択 → OS の設定の順） */}
+    <script is:inline>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f4efe1' : '#1b1d29';
+      })();
+    </script>
     <meta name="description" content={description} />
     <link rel="canonical" href={pageUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

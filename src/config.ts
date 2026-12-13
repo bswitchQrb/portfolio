@@ -1,6 +1,6 @@
 export const SITE = {
   name: "bswitchQrb",
-  role: "Product Engineer",
+  role: "Engineer Lv.3",
   location: "Tokyo, Japan",
   hometown: "Osaka, Japan",
   company: "Project Management SaaS Company",
@@ -16,21 +16,24 @@ export const EXPERIENCE = [
     period: "2024.04 — Present",
     company: "Project Management SaaS Company",
     roles: ["Product Engineer", "Group Leader"],
-    summary:
-      "自社プロダクトのプロジェクト管理SaaSを開発しています。最初は不具合修正や機能追加の実装から始めて、今はグループリーダーとして要件定義やレビューも担当しています。",
-    phases: ["要件定義", "仕様設計", "DB設計", "実装", "コードレビュー", "テスト・QA", "リリース", "運用保守"],
-    highlights: [
-      { title: "ビルドツールの移行", desc: "webpack から Rsbuild に移行。コードを直してから画面に反映されるまでがかなり速くなりました" },
-      { title: "E2E テストの導入", desc: "Playwright を入れて、手動で確認していたテストの一部を自動化" },
-      { title: "グループリーダー", desc: "3年目からリーダーに。進捗・工数の管理、コードレビュー、新人のオンボーディングを担当" },
-      { title: "Claude Code の活用", desc: "チームの開発フローに AI ツールを取り入れています" },
-    ],
     stack: ["Java", "Spring Boot", "TypeScript", "React", "MySQL", "AWS", "Docker", "Terraform", "Playwright", "Rsbuild", "Claude Code"],
   },
 ] as const;
 
 export const CERTIFICATIONS = [
   { date: "2026.09", name: "AWS Certified AI Practitioner" },
+] as const;
+
+/** Onpu Quiz の関連作品（Onpu Quiz のカードの中に並べる） */
+export const ONPU_RELATED = [
+  {
+    name: "Onpu Quiz Bot",
+    tagline: "毎朝 1 問、五線譜の音符を当てる Discord bot",
+    tech: ["TypeScript", "Cloudflare Workers", "D1", "Discord API", "VexFlow"],
+    links: [{ label: "GitHub", href: "https://github.com/bswitchQrb/onpu-quiz-bot" }],
+    // Discord での実際の画面（public/ からのパス）。招待リンクは公開しない方針
+    screenshot: { src: "/images/projects/onpu-quiz-bot.png", alt: "Discord に投稿された五線譜の問題と、ド〜シの回答ボタン、回答結果" },
+  },
 ] as const;
 
 /** 個人開発の小さめの作品（Projects の下段に並べる） */
@@ -53,19 +56,5 @@ export const SIDE_PROJECTS = [
     ],
     // サンプルデータで撮影した画面（public/ からのパス）
     screenshot: { src: "/images/projects/tokyo-photo-map.png", alt: "塗られた東京の地図と、23区・多摩の市のスタンプ帳" },
-  },
-  {
-    name: "Onpu Quiz Bot",
-    tagline: "毎朝 1 問、五線譜の音符を当てる Discord bot",
-    tech: ["TypeScript", "Cloudflare Workers", "D1", "Discord API", "VexFlow"],
-    links: [{ label: "GitHub", href: "https://github.com/bswitchQrb/onpu-quiz-bot" }],
-    // Discord での実際の画面（public/ からのパス）。招待リンクは公開しない方針
-    screenshot: { src: "/images/projects/onpu-quiz-bot.png", alt: "Discord に投稿された五線譜の問題と、ド〜シの回答ボタン、回答結果" },
-  },
-  {
-    name: "dev-alert-bot",
-    tagline: "個人開発の運用アラートを Discord に届ける bot",
-    tech: ["TypeScript", "Cloudflare Workers", "KV", "Cron Triggers"],
-    links: [{ label: "GitHub", href: "https://github.com/bswitchQrb/dev-alert-bot" }],
   },
 ] as const;
