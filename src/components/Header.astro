@@ -26,8 +26,42 @@ const links = [
         <a href={link.href} class="nav-link">{link.label}</a>
       ))}
     </nav>
+    <button type="button" class="theme-toggle" aria-label="ライトモードに切り替える" data-theme-toggle>
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
   </div>
 </header>
+
+<script>
+  const root = document.documentElement;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  const apply = (theme: 'light' | 'dark') => {
+    root.dataset.theme = theme;
+    if (meta) meta.content = theme === 'light' ? '#f4efe1' : '#1b1d29';
+    button?.setAttribute('aria-label', theme === 'light' ? 'ダークモードに切り替える' : 'ライトモードに切り替える');
+  };
+
+  apply(root.dataset.theme === 'light' ? 'light' : 'dark');
+
+  button?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    apply(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+
+  // 自分で選んでいないあいだは、OS の設定の変更についていく
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {}
+    if (!saved) apply(e.matches ? 'light' : 'dark');
+  });
+</script>
 
 <style>
   .header {
@@ -72,6 +106,34 @@ const links = [
   .nav {
     display: flex;
     gap: 1.5rem;
+    margin-left: auto;
+  }
+
+  .theme-toggle {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    background: var(--window);
+    border: 2px solid var(--line-dim);
+    color: var(--gold);
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--gold);
+  }
+
+  /* 今のモードではなく、押すと切り替わる先を見せる */
+  .theme-icon::before {
+    content: '☀';
+  }
+
+  :global([data-theme='light']) .theme-icon::before {
+    content: '☾';
   }
 
   .nav-link {
@@ -103,14 +165,18 @@ const links = [
 
   @media (max-width: 760px) {
     .header-inner {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.4rem 0.75rem;
       padding-top: 0.6rem;
       padding-bottom: 0.5rem;
     }
 
     .nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-left: 0;
       width: 100%;
       gap: 0.75rem;
       overflow-x: auto;
