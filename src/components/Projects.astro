@@ -1,5 +1,5 @@
 ---
-import { SIDE_PROJECTS } from '../config';
+import { ONPU_RELATED, SIDE_PROJECTS } from '../config';
 
 const features = [
   {
@@ -74,6 +74,37 @@ const techGroups = [
             </div>
           ))}
         </div>
+      </div>
+
+      <div class="project-related">
+        <h4 class="block-heading">PARTY MEMBER</h4>
+        {ONPU_RELATED.map((related) => (
+          <div class="related">
+            <div class="related-body">
+              <p class="related-name">{related.name}</p>
+              <p class="project-tagline">{related.tagline}</p>
+              <div class="chip-row">
+                {related.tech.map((item) => (
+                  <span class="chip chip--green">{item}</span>
+                ))}
+              </div>
+              <div class="side-links">
+                {related.links.map((link) => (
+                  <a href={link.href} target="_blank" rel="noopener" class="pixel-btn">
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+            <img
+              src={related.screenshot.src}
+              alt={related.screenshot.alt}
+              class="side-shot related-shot"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ))}
       </div>
     </article>
 
@@ -199,6 +230,36 @@ const techGroups = [
     letter-spacing: 0.1em;
   }
 
+  .project-related {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px dotted var(--line-dim);
+  }
+
+  .related {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 320px);
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .related + .related {
+    margin-top: 2rem;
+  }
+
+  .related-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .related-name {
+    font-family: var(--font-pixel);
+    font-size: 1.3rem;
+    color: var(--text);
+    text-shadow: 3px 3px 0 var(--shadow);
+  }
+
   .side-projects {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -250,6 +311,10 @@ const techGroups = [
 
     .side-project:last-child:nth-child(odd) {
       width: 100%;
+    }
+
+    .related {
+      grid-template-columns: 1fr;
     }
 
     .window.side-project {
