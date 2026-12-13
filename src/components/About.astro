@@ -41,19 +41,6 @@ const stats = [
       </div>
     </div>
 
-    <div class="window about-message">
-      <p>
-        大阪出身、東京在住。2024年に新卒で入社して、プロジェクト管理SaaSの開発をしています。
-        要件定義やDB設計から、実装・テスト・リリース後の運用まで一通り担当していて、
-        今はグループリーダーとして進捗管理やコードレビュー、新しく入った人のサポートもしています。
-      </p>
-      <p>
-        主に使っているのは Java / Spring Boot と TypeScript / React、インフラは AWS と Docker です。
-        最近は Claude Code を開発の流れにどう組み込むかをよく考えています。
-      </p>
-      <p>休日はラーメンを食べに行ったり、温泉やサウナに行ったりしています。</p>
-      <span class="message-next blink" aria-hidden="true">▼</span>
-    </div>
   </div>
 </section>
 
@@ -62,7 +49,6 @@ const stats = [
     display: grid;
     grid-template-columns: 260px 1fr;
     gap: 2rem;
-    margin-bottom: 2.5rem;
   }
 
   .profile {
@@ -145,24 +131,6 @@ const stats = [
     overflow-wrap: anywhere;
   }
 
-  .about-message {
-    font-size: 1rem;
-    line-height: 2.1;
-    padding: 1.75rem 2rem 2rem;
-  }
-
-  .about-message p + p {
-    margin-top: 1rem;
-  }
-
-  .message-next {
-    position: absolute;
-    right: 1rem;
-    bottom: 0.4rem;
-    font-size: 0.75rem;
-    color: var(--gold);
-  }
-
   @media (max-width: 760px) {
     .about-grid {
       grid-template-columns: 1fr;
@@ -173,7 +141,6 @@ const stats = [
       gap: 0.75rem;
     }
 
-    .window.about-message,
     .window.stats {
       padding-left: 1.25rem;
       padding-right: 1.25rem;

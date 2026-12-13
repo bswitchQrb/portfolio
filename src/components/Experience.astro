@@ -20,31 +20,7 @@ import { EXPERIENCE, CERTIFICATIONS } from '../config';
               </>
             ))}
           </p>
-          <p class="quest-summary">{exp.summary}</p>
 
-          <div class="quest-block">
-            <h4 class="block-heading">PHASES</h4>
-            <div class="chip-row">
-              {exp.phases.map((phase) => (
-                <span class="chip chip--sky">{phase}</span>
-              ))}
-            </div>
-          </div>
-
-          <div class="quest-block">
-            <h4 class="block-heading">HIGHLIGHTS</h4>
-            <ul class="highlight-grid">
-              {exp.highlights.map((h) => (
-                <li class="highlight">
-                  <span class="highlight-icon" aria-hidden="true">★</span>
-                  <div>
-                    <p class="highlight-title">{h.title}</p>
-                    <p class="highlight-desc">{h.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
 
           <div class="quest-block">
             <h4 class="block-heading">EQUIPMENT</h4>
@@ -105,10 +81,6 @@ import { EXPERIENCE, CERTIFICATIONS } from '../config';
     color: var(--text-dim);
   }
 
-  .quest-summary {
-    line-height: 2;
-  }
-
   .quest-block {
     margin-top: 1.75rem;
     padding-top: 1.5rem;
@@ -122,36 +94,6 @@ import { EXPERIENCE, CERTIFICATIONS } from '../config';
     color: var(--gold);
     letter-spacing: 0.12em;
     margin-bottom: 1rem;
-  }
-
-  .highlight-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem 2rem;
-  }
-
-  .highlight {
-    display: flex;
-    gap: 0.6rem;
-  }
-
-  .highlight-icon {
-    color: var(--gold);
-    flex-shrink: 0;
-    line-height: 1.6;
-  }
-
-  .highlight-title {
-    font-family: var(--font-pixel);
-    color: var(--text);
-    margin-bottom: 0.2rem;
-  }
-
-  .highlight-desc {
-    font-size: 0.9rem;
-    color: var(--text-dim);
-    line-height: 1.8;
   }
 
   .cert {
@@ -195,10 +137,6 @@ import { EXPERIENCE, CERTIFICATIONS } from '../config';
 
     .quest-company {
       font-size: 1.25rem;
-    }
-
-    .highlight-grid {
-      grid-template-columns: 1fr;
     }
   }
 </style>
