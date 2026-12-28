@@ -1,9 +1,8 @@
 ---
 title: "ポートフォリオを GitHub Pages から Render ＋ 独自ドメインに引っ越した"
 description: "Astro のポートフォリオと React のアプリを、bee2.dev のもとで 1 つのドメインにまとめました。Render のリライトでハマったところと、引っ越しのついでに整えた CI・Dependabot・自動マージについてまとめます。"
-pubDate: 2026-11-22
+pubDate: 2026-12-28
 tags: ["Render", "Astro", "Cloudflare", "GitHub Actions"]
-draft: true
 ---
 
 ポートフォリオ（Astro）は GitHub Pages、個人開発の「おんぷクイズ」（React + Vite）は Render と、置き場所がバラバラでした。独自ドメイン `bee2.dev` を取ったのをきっかけに、1 つのドメインにまとめました。
@@ -82,7 +81,7 @@ onpu サービスの SPA 用リライトが `/onpu/* → /index.html` になっ�
 
 ## DNS（Cloudflare）
 
-- apex（`bee2.dev`）は CNAME フラットニングで Render を向ける
+- apex（`bee2.dev`）は CNAME フラットニングで Render に向ける
 - プロキシは OFF（DNS only）。Render 側で証明書を発行するため
 - `www` は Render 側で apex へリダイレクト
 
@@ -90,7 +89,7 @@ onpu サービスの SPA 用リライトが `/onpu/* → /index.html` になっ�
 
 ## 古い URL の後始末
 
-GitHub Pages の `bswitchqrb.github.io/onpu/` には、新しい URL へ飛ばすリダイレクト用のページを置きました。README やプロフィールのリンクも、すべて `bee2.dev` に差し替えています。
+おんぷクイズも、以前は GitHub Pages で公開していました。その古い URL（`bswitchqrb.github.io/onpu/`）には、新しい URL へ飛ばすリダイレクト用のページを置きました。README やプロフィールのリンクも、すべて `bee2.dev` に差し替えています。
 
 ## ついでに整えたこと
 
@@ -105,5 +104,3 @@ GitHub Pages の `bswitchqrb.github.io/onpu/` には、新しい URL へ飛ば�
 - Astro はルートからビルドして、`/portfolio/` と `/blog/` をページのパスで分けると、Render の Static Site にそのまま載せられる
 - Render の外部リライトを使うと、別サービスを同じドメインのパスにぶら下げられる
 - ただし、末尾スラッシュの正規化と、ヘッダーが中継先のものになる点には注意
-
-<!-- TODO: 実際にハマった時間や感想を自分の言葉で足す -->
